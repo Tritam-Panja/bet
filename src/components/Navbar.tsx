@@ -17,14 +17,13 @@ export const Navbar: React.FC = () => {
         {/* Brand */}
         <a
           href="#"
-          className="flex items-center gap-1 group transition-opacity duration-300 hover:opacity-80"
+          className="flex items-center gap-4 group transition-opacity duration-300 hover:opacity-85"
         >
-          <span className="font-archivo text-xl font-bold tracking-tight text-[#edebd6]">
-            BET
-          </span>
-          <span className="text-[10px] text-[#B173F0] font-mono-code font-bold self-start mt-0.5">
-            ®
-          </span>
+          <img
+            src="/bet-logo-crop.png"
+            alt="Brahma Evolving Techinfra Logo"
+            className="h-20 sm:h-20 w-auto object-contain drop-shadow-[0_0_12px_rgba(177,115,240,0.3)] transition-transform duration-300 group-hover:scale-105"
+          />
         </a>
 
         {/* Right side Menu Pill with expandable Links & Hamburger Toggle */}
@@ -56,31 +55,27 @@ export const Navbar: React.FC = () => {
               )}
             </AnimatePresence>
 
-            {/* Hamburger Button (Replaces "Let's Talk") */}
+            {/* Custom Icon Menu Toggle Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle navigation menu"
-              className="group flex items-center gap-2.5 h-10 px-5 rounded-full bg-[#B173F0] hover:bg-[#edebd6] text-[#0a0a0c] font-mono-code text-xs font-bold tracking-wider uppercase transition-colors duration-300"
+              className="group flex items-center justify-center h-10 px-4 rounded-full bg-transparent hover:bg-white/5 transition-all duration-300 cursor-pointer"
             >
-              <span className="tracking-widest">
-                {isOpen ? 'CLOSE' : 'MENU'}
-              </span>
-              <div className="flex flex-col justify-center items-center w-4 h-3 gap-1">
-                <span
-                  className={`block h-0.5 w-4 bg-[#0a0a0c] transition-all duration-300 ${
-                    isOpen ? 'rotate-45 translate-y-1.5' : ''
+              <div className="relative flex items-center justify-center w-12 h-6">
+                <img
+                  src="/menu-icon.png"
+                  alt="Menu"
+                  className={`h-5 w-auto object-contain transition-all duration-300 drop-shadow-[0_0_8px_rgba(177,115,240,0.5)] group-hover:scale-110 ${
+                    isOpen ? 'opacity-0 scale-75' : 'opacity-90 hover:opacity-100 scale-100'
                   }`}
                 />
                 <span
-                  className={`block h-0.5 w-4 bg-[#0a0a0c] transition-all duration-300 ${
-                    isOpen ? 'opacity-0 scale-0' : ''
+                  className={`absolute font-mono-code text-[13px] font-bold tracking-widest text-[#edebd6] group-hover:text-[#B173F0] uppercase transition-all duration-300 ${
+                    isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-75 pointer-events-none'
                   }`}
-                />
-                <span
-                  className={`block h-0.5 w-4 bg-[#0a0a0c] transition-all duration-300 ${
-                    isOpen ? '-rotate-45 -translate-y-1.5' : ''
-                  }`}
-                />
+                >
+                  ✕
+                </span>
               </div>
             </button>
           </div>

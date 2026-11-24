@@ -64,43 +64,66 @@ export const ServicesSection: React.FC = () => {
       </div>
 
       {/* Services Grid / Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto [perspective:1400px]">
         {SERVICES.map((srv, idx) => (
           <motion.div
             key={srv.num}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: idx * 0.1 }}
-            className="group p-8 sm:p-12 rounded-3xl bg-[#141418]/50 hover:bg-[#18181e]/80 border border-white/10 hover:border-[#B173F0]/40 transition-all duration-500 flex flex-col justify-between"
+            initial={{
+              opacity: 0,
+              rotateY: idx % 2 === 0 ? -90 : 90,
+              scale: 0.85,
+              filter: 'blur(8px)',
+            }}
+            whileInView={{
+              opacity: 1,
+              rotateY: 0,
+              scale: 1,
+              filter: 'blur(0px)',
+            }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: 0.85,
+              delay: idx * 0.15,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            whileHover={{
+              y: -8,
+              rotateY: idx % 2 === 0 ? 6 : -6,
+              transition: { duration: 0.3, ease: 'easeOut' },
+            }}
+            style={{ transformStyle: 'preserve-3d', backfaceVisibility: 'hidden' }}
+            className="group relative overflow-hidden p-6 sm:p-8 rounded-2xl bg-[#141418]/60 hover:bg-[#181820]/90 border border-white/10 hover:border-[#B173F0]/50 shadow-[0_4px_25px_rgba(0,0,0,0.4)] hover:shadow-[0_16px_50px_rgba(177,115,240,0.18)] transition-all duration-300 flex flex-col justify-between"
           >
-            <div>
-              <div className="flex items-center justify-between pb-8 mb-8 border-b border-white/10">
-                <span className="font-mono-code text-sm text-[#B173F0] font-bold">
+            {/* Ambient Card Reveal Glow */}
+            <div className="absolute top-0 right-0 w-44 h-44 bg-gradient-to-br from-[#B173F0]/10 via-transparent to-transparent rounded-full blur-2xl pointer-events-none group-hover:scale-150 transition-transform duration-700" />
+
+            <div className="relative z-10">
+              <div className="flex items-center justify-between pb-5 mb-5 border-b border-white/10">
+                <span className="font-mono-code text-xs text-[#B173F0] font-bold tracking-wider">
                   {srv.num}
                 </span>
-                <span className="font-mono-code text-xs text-white/40 uppercase tracking-widest">
+                <span className="font-mono-code text-[11px] text-white/40 uppercase tracking-widest">
                   Craft
                 </span>
               </div>
 
-              <h3 className="font-archivo text-2xl sm:text-3xl lg:text-4xl font-bold uppercase text-[#edebd6] group-hover:text-[#B173F0] transition-colors duration-300">
+              <h3 className="font-archivo text-xl sm:text-2xl lg:text-[26px] font-bold uppercase text-[#edebd6] group-hover:text-[#B173F0] transition-colors duration-300 tracking-tight">
                 {srv.title}
               </h3>
 
-              <p className="font-inter text-base text-[#edebd6]/70 mt-4 leading-relaxed font-light">
+              <p className="font-inter text-sm sm:text-[15px] text-[#edebd6]/75 mt-3 leading-relaxed font-light">
                 {srv.description}
               </p>
             </div>
 
             {/* Deliverables tags */}
-            <div className="mt-8 pt-8 border-t border-white/5 flex flex-wrap gap-2">
+            <div className="relative z-10 mt-6 pt-5 border-t border-white/5 flex flex-wrap gap-2">
               {srv.deliverables.map((item) => (
                 <div
                   key={item}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 text-[#edebd6]/70 text-xs font-mono-code tracking-wide"
+                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 group-hover:bg-white/[0.08] text-[#edebd6]/80 text-[11px] font-mono-code tracking-wide border border-white/5 transition-colors duration-200"
                 >
-                  <span className="text-[#B173F0]">+</span>
+                  <span className="text-[#B173F0] font-bold">+</span>
                   <span>{item}</span>
                 </div>
               ))}

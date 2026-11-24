@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { LiquidImage } from './LiquidImage';
+import CrystalizedBall from './CrystalizedBall';
 
 interface HeroSectionProps {
   isEntered?: boolean;
@@ -9,14 +9,13 @@ interface HeroSectionProps {
 export const HeroSection: React.FC<HeroSectionProps> = ({ isEntered = true }) => {
   return (
     <section className="relative min-h-screen w-full flex flex-col justify-between pt-28 pb-12 px-6 sm:px-12 md:px-16 max-w-[1600px] mx-auto overflow-hidden">
-      {/* Center 3D Iridescent Sculpture (Grand Cinematic Entry from bottom of viewport) */}
+      {/* Center 3D Interactive Strands (Grand Cinematic Entry from bottom of viewport) */}
       <motion.div
         data-framer-name="Hero Sculpture"
-        data-cursor-zone="explore"
         initial={{ opacity: 0, y: 350, scale: 0.65, filter: 'blur(12px)' }}
         animate={
           isEntered
-            ? { opacity: 0.95, y: '-50%', scale: 1, filter: 'blur(0px)' }
+            ? { opacity: 1, y: '-50%', scale: 1, filter: 'blur(0px)' }
             : { opacity: 0, y: 350, scale: 0.65, filter: 'blur(12px)' }
         }
         transition={{
@@ -24,19 +23,35 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isEntered = true }) =>
           delay: 0.05,
           ease: [0.16, 1, 0.3, 1],
         }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 w-[340px] sm:w-[480px] md:w-[580px] lg:w-[680px] aspect-square pointer-events-auto z-0 hover:opacity-100 transition-opacity duration-700"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 w-[300px] sm:w-[420px] md:w-[520px] lg:w-[620px] aspect-square pointer-events-auto z-0"
       >
-        <LiquidImage
-          src="/hero-sculpture.jpg"
-          alt="Brahma 3D Sculpture"
-          radius={999}
-          ripple={1.6}
-          hoverZoom={0.08}
-          rgbShift={1.4}
-          scrollBend={1.0}
-          parallax={0.8}
-          transparentBackground={true}
-        />
+        <div className="w-full h-full relative flex items-center justify-center">
+          <CrystalizedBall
+            preset="nebula"
+            color="#B173F0"
+            size={0.65}
+            crackle={0.45}
+            fill={0.45}
+            interactive
+            hoverStrength={0.75}
+            strands={4}
+            flares={0.5}
+            glow={0}
+            sparks={0.35}
+            particleCount={40000}
+            motion="orbit"
+            particleShape="round"
+            depth={1}
+            sway={0.4}
+            twinkle={1}
+            haze={0}
+            dustSpeed={0.6}
+            speed={1}
+            intro
+            paused={false}
+            className="w-full h-full"
+          />
+        </div>
       </motion.div>
 
       {/* Main Massive Headline (Cinematic Letter-Rise choreography with adjusted typography) */}
