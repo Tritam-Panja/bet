@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FittedText } from './FittedText';
 import DecryptedText from './DecryptedText';
 
 export const ContactFooter: React.FC = () => {
@@ -151,13 +150,12 @@ export const ContactFooter: React.FC = () => {
         </div>
       </div>
 
-      {/* Massive BET Fitted Text Display */}
-      <div className="pt-24 sm:pt-36 pb-12 select-none overflow-hidden">
-        <FittedText
-          text="BET"
-          color="rgba(237, 235, 214, 0.08)"
-          letterSpacing={-0.05}
-          lineHeight={0.78}
+      {/* Massive Brand Symbol Watermark Display */}
+      <div className="pt-24 sm:pt-36 pb-12 select-none overflow-hidden flex items-center justify-center">
+        <img
+          src="/brand-logo.png"
+          alt="BET"
+          className="w-full h-auto object-contain opacity-[0.20] brightness-110 mix-blend-screen pointer-events-none select-none"
         />
       </div>
 

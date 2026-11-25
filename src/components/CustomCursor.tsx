@@ -87,7 +87,6 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({
       while (cur && cur !== document.body) {
         const framerName = (cur.getAttribute('data-framer-name') || '').toLowerCase();
         const cursorZone = (cur.getAttribute('data-cursor-zone') || '').toLowerCase();
-        if (cursorZone === 'explore' || framerName.includes('hero sculpture')) return 'explore';
         if (cursorZone === 'view' || framerName.includes('project image') || framerName.includes('work')) return 'view';
         cur = cur.parentElement;
       }

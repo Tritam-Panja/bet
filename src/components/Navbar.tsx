@@ -17,18 +17,24 @@ export const Navbar: React.FC = () => {
         {/* Brand */}
         <a
           href="#"
-          className="flex items-center gap-4 group transition-opacity duration-300 hover:opacity-85"
+          className="flex items-center gap-4 ml-2 sm:ml-6 md:ml-8 mt-2 group transition-opacity duration-300 hover:opacity-85"
         >
           <img
-            src="/bet-logo-crop.png"
+            src="/bet-logo-navbar.png"
             alt="Brahma Evolving Techinfra Logo"
-            className="h-20 sm:h-20 w-auto object-contain drop-shadow-[0_0_12px_rgba(177,115,240,0.3)] transition-transform duration-300 group-hover:scale-105"
+            className="h-24 sm:h-28 w-auto object-contain drop-shadow-[0_0_14px_rgba(177,115,240,0.35)] transition-transform duration-300 group-hover:scale-105"
           />
         </a>
 
-        {/* Right side Menu Pill with expandable Links & Hamburger Toggle */}
+        {/* Right side Menu Toggle & Expandable Links */}
         <div className="relative flex items-center">
-          <div className="flex items-center p-1.5 rounded-full bg-[#16161a]/85 backdrop-blur-md border border-white/10 shadow-2xl transition-all duration-300">
+          <div
+            className={`flex items-center rounded-full transition-all duration-300 ${
+              isOpen
+                ? 'p-1.5 bg-[#16161a]/85 backdrop-blur-md border border-white/10 shadow-2xl'
+                : 'bg-transparent border border-transparent'
+            }`}
+          >
             {/* Desktop Slide-out Nav Links */}
             <AnimatePresence>
               {isOpen && (
@@ -55,28 +61,26 @@ export const Navbar: React.FC = () => {
               )}
             </AnimatePresence>
 
-            {/* Custom Icon Menu Toggle Button */}
+            {/* Custom Logo Menu Toggle Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle navigation menu"
-              className="group flex items-center justify-center h-10 px-4 rounded-full bg-transparent hover:bg-white/5 transition-all duration-300 cursor-pointer"
+              className="group relative flex items-center justify-center bg-transparent transition-opacity duration-300 hover:opacity-85 cursor-pointer"
             >
-              <div className="relative flex items-center justify-center w-12 h-6">
-                <img
-                  src="/menu-icon.png"
-                  alt="Menu"
-                  className={`h-5 w-auto object-contain transition-all duration-300 drop-shadow-[0_0_8px_rgba(177,115,240,0.5)] group-hover:scale-110 ${
-                    isOpen ? 'opacity-0 scale-75' : 'opacity-90 hover:opacity-100 scale-100'
-                  }`}
-                />
-                <span
-                  className={`absolute font-mono-code text-[13px] font-bold tracking-widest text-[#edebd6] group-hover:text-[#B173F0] uppercase transition-all duration-300 ${
-                    isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-75 pointer-events-none'
-                  }`}
-                >
-                  ✕
-                </span>
-              </div>
+              <img
+                src="/brand-logo.png"
+                alt="Menu"
+                className={`h-10 sm:h-12 w-auto object-contain mix-blend-screen drop-shadow-[0_0_12px_rgba(177,115,240,0.35)] transition-all duration-300 group-hover:scale-105 ${
+                  isOpen ? 'opacity-0 scale-75' : 'opacity-100 scale-100'
+                }`}
+              />
+              <span
+                className={`absolute font-mono-code text-sm font-bold tracking-widest text-[#edebd6] group-hover:text-[#B173F0] uppercase transition-all duration-300 ${
+                  isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-75 pointer-events-none'
+                }`}
+              >
+                ✕
+              </span>
             </button>
           </div>
 

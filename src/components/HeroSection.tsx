@@ -28,7 +28,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isEntered = true }) =>
         <div className="w-full h-full relative flex items-center justify-center">
           <CrystalizedBall
             preset="nebula"
-            color="#B173F0"
+            color="#9528d9ff"
             size={0.65}
             crackle={0.45}
             fill={0.45}
@@ -110,18 +110,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isEntered = true }) =>
         initial={{ opacity: 0, y: 50, filter: 'blur(6px)' }}
         animate={isEntered ? { opacity: 1, y: 0, filter: 'blur(0px)' } : { opacity: 0, y: 50, filter: 'blur(6px)' }}
         transition={{ duration: 1.0, delay: 0.95, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-8 pt-12 border-t border-white/10 mt-12 sm:mt-16"
+        className="relative z-10 flex flex-col md:flex-row items-start md:items-end justify-end gap-8 pt-12 border-t border-white/10 mt-12 sm:mt-16"
       >
-        {/* Scroll down indicator */}
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-[#B173F0] animate-bounce">
-            ↓
-          </div>
-          <span className="font-mono-code text-xs uppercase tracking-widest text-[#edebd6]/60">
-            Scroll down
-          </span>
-        </div>
-
         {/* Narrative bio paragraph */}
         <div className="max-w-md">
           <p className="font-inter text-base sm:text-lg text-[#edebd6]/80 font-normal leading-relaxed">
