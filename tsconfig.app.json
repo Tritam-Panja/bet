@@ -43,6 +43,7 @@
     "src/components/CrystalizedBall.tsx",
     "src/components/AccordionGallery.tsx",
     "src/components/RoboticArmScene.tsx",
+    "src/components/DirectorsSection.tsx",
     "src/components/ui/cipher-text-reveal.tsx"
   ],
   "include": ["src/**/*"]

@@ -9,20 +9,21 @@ export const Navbar: React.FC = () => {
     { label: 'Services', href: '#services' },
     { label: 'Work', href: '#work' },
     { label: 'Contact', href: '#contact' },
+    { label: 'Directors', href: '#directors' },
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 sm:px-8 py-6 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 sm:px-8 py-4 sm:py-6 pointer-events-none">
       <div className="w-full max-w-[1600px] flex items-center justify-between pointer-events-auto">
         {/* Brand */}
         <a
           href="#"
-          className="flex items-center gap-4 ml-2 sm:ml-6 md:ml-8 mt-2 group transition-opacity duration-300 hover:opacity-85"
+          className="flex items-center gap-4 ml-0 sm:ml-6 md:ml-8 mt-0 sm:mt-2 group transition-opacity duration-300 hover:opacity-85"
         >
           <img
             src="/bet-logo-navbar.png"
-            alt="Brahma Evolving Techinfra Logo"
-            className="h-24 sm:h-28 w-auto object-contain drop-shadow-[0_0_14px_rgba(177,115,240,0.35)] transition-transform duration-300 group-hover:scale-105"
+            alt="Bramha Evolving Techinfra Logo"
+            className="h-11 sm:h-24 md:h-28 w-auto object-contain drop-shadow-[0_0_14px_rgba(177,115,240,0.35)] transition-transform duration-300 group-hover:scale-105"
           />
         </a>
 
@@ -70,7 +71,7 @@ export const Navbar: React.FC = () => {
               <img
                 src="/brand-logo.png"
                 alt="Menu"
-                className={`h-10 sm:h-12 w-auto object-contain mix-blend-screen drop-shadow-[0_0_12px_rgba(177,115,240,0.35)] transition-all duration-300 group-hover:scale-105 ${
+                className={`h-6 sm:h-10 md:h-12 w-auto object-contain mix-blend-screen drop-shadow-[0_0_12px_rgba(177,115,240,0.35)] transition-all duration-300 group-hover:scale-105 ${
                   isOpen ? 'opacity-0 scale-75' : 'opacity-100 scale-100'
                 }`}
               />

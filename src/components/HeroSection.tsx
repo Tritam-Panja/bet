@@ -38,7 +38,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isEntered = true }) =>
             flares={0.5}
             glow={0}
             sparks={0.35}
-            particleCount={40000}
+            particleCount={18000}
             motion="orbit"
             particleShape="round"
             depth={1}
@@ -76,7 +76,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isEntered = true }) =>
             transition={{ duration: 1.1, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="font-archivo text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[96px] font-black uppercase text-[#edebd6] drop-shadow-2xl"
           >
-            Brahma Evolving
+            Bramha Evolving
           </motion.h1>
 
           <motion.h1

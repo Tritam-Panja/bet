@@ -26,7 +26,7 @@ export const RoboticArmScene: React.FC = () => {
     if (!cv || !hud) return;
 
     const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
-    R.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    R.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     R.shadowMap.enabled = true;
     R.shadowMap.type = THREE.PCFSoftShadowMap;
     R.toneMapping = THREE.ACESFilmicToneMapping;
@@ -457,9 +457,14 @@ export const RoboticArmScene: React.FC = () => {
     }
 
     const wv = new THREE.Vector3();
+    let isVisible = false;
     let rafId = 0;
 
     const frame = (now: number) => {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
       rafId = requestAnimationFrame(frame);
       const dt = Math.min(0.05, (now - last) / 1000 || 0);
       last = now;
@@ -562,10 +567,21 @@ export const RoboticArmScene: React.FC = () => {
     };
 
     handleResize();
-    rafId = requestAnimationFrame(frame);
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && !rafId) {
+          last = performance.now();
+          rafId = requestAnimationFrame(frame);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(cv);
 
     return () => {
       cancelAnimationFrame(rafId);
+      io.disconnect();
       ro.disconnect();
       window.removeEventListener('resize', handleResize);
       cv.removeEventListener('pointerdown', onPointerDown);

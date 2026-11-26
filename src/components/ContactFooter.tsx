@@ -1,10 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import DecryptedText from './DecryptedText';
+import { DirectorsSection } from './DirectorsSection';
 
 export const ContactFooter: React.FC = () => {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
+  }, []);
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,18 +60,27 @@ export const ContactFooter: React.FC = () => {
 
         <div className="mt-12 sm:mt-16">
           <a
-            href="mailto:hello@bet.studio"
-            className="group inline-flex items-center gap-4 text-2xl sm:text-4xl md:text-5xl font-mono-code uppercase text-[#B173F0] hover:text-[#edebd6] transition-colors duration-300"
+            href={
+              isMobile
+                ? 'mailto:bramha030405@gmail.com'
+                : 'https://mail.google.com/mail/?view=cm&fs=1&to=bramha030405@gmail.com'
+            }
+            target={isMobile ? undefined : '_blank'}
+            rel={isMobile ? undefined : 'noopener noreferrer'}
+            className="group inline-flex items-center gap-3 sm:gap-4 text-lg sm:text-4xl md:text-5xl font-mono-code uppercase text-[#B173F0] hover:text-[#edebd6] transition-colors duration-300 break-all"
           >
             <span className="underline decoration-[#B173F0]/40 underline-offset-8">
-              hello@bet.studio
+              bramha030405@gmail.com
             </span>
-            <span className="inline-block transform group-hover:translate-x-2 group-hover:-translate-y-2 transition-transform duration-300">
+            <span className="inline-block flex-none transform group-hover:translate-x-2 group-hover:-translate-y-2 transition-transform duration-300">
               ↗
             </span>
           </a>
         </div>
       </div>
+
+      {/* Directors Section (right after Start a project CTA) */}
+      <DirectorsSection embedded />
 
       {/* Grid: Studio details, Socials, Newsletter */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pt-16 border-t border-white/10">
@@ -74,11 +89,12 @@ export const ContactFooter: React.FC = () => {
           <span className="font-mono-code text-xs uppercase tracking-widest text-[#B173F0]">
             Studio
           </span>
-          <p className="font-inter text-base text-[#edebd6]/80 leading-relaxed font-light">
-            Calle de Pallars 84, 3rd floor<br />
-            08018 Barcelona, Spain<br />
-            <a href="tel:+34931234567" className="hover:text-[#B173F0] transition-colors duration-200">
-              +34 931 234 567
+          <p className="font-inter text-sm sm:text-base text-[#edebd6]/80 leading-relaxed font-light">
+            103 Upper, Andheri Industrial Estate,<br />
+            Off Veera Desai Road, Near Yash Raj Films, Opp Chitrakoot Banquets,<br />
+            Andheri West, Mumbai 400053<br />
+            <a href="tel:+918169173447" className="hover:text-[#B173F0] transition-colors duration-200 inline-block mt-1">
+              +91 816 917 3447
             </a>
           </p>
         </div>
@@ -90,7 +106,7 @@ export const ContactFooter: React.FC = () => {
           </span>
           <div className="flex flex-col gap-2 font-mono-code text-sm text-[#edebd6]/80">
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/bramhaevolvingtechinfra?utm_source=ig_web_button_share_sheet&cnvx=ZDNlZDc0MzIxNw=="
               target="_blank"
               rel="noreferrer"
               className="hover:text-[#B173F0] transition-colors duration-200"
@@ -106,12 +122,12 @@ export const ContactFooter: React.FC = () => {
               LinkedIn ↗
             </a>
             <a
-              href="https://x.com"
+              href="https://wa.me/918169173447?text=Hey!%20I've%20got%20a%20bold%20idea%20!!"
               target="_blank"
               rel="noreferrer"
               className="hover:text-[#B173F0] transition-colors duration-200"
             >
-              X (Twitter) ↗
+              WhatsApp ↗
             </a>
           </div>
         </div>
