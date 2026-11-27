@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ThreeCirclesLogo } from './ThreeCirclesLogo';
 
 export const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -13,17 +14,17 @@ export const Navbar: React.FC = () => {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 sm:px-8 py-4 sm:py-6 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-3 sm:px-5 py-3 sm:py-4 pointer-events-none">
       <div className="w-full max-w-[1600px] flex items-center justify-between pointer-events-auto">
         {/* Brand */}
         <a
           href="#"
-          className="flex items-center gap-4 ml-0 sm:ml-6 md:ml-8 mt-0 sm:mt-2 group transition-opacity duration-300 hover:opacity-85"
+          className="flex items-center gap-4 group transition-opacity duration-300 hover:opacity-85"
         >
           <img
             src="/bet-logo-navbar.png"
             alt="Bramha Evolving Techinfra Logo"
-            className="h-11 sm:h-24 md:h-28 w-auto object-contain drop-shadow-[0_0_14px_rgba(177,115,240,0.35)] transition-transform duration-300 group-hover:scale-105"
+            className="h-10 sm:h-16 md:h-20 w-auto object-contain drop-shadow-[0_0_14px_rgba(177,115,240,0.35)] transition-transform duration-300 group-hover:scale-105"
           />
         </a>
 
@@ -68,10 +69,9 @@ export const Navbar: React.FC = () => {
               aria-label="Toggle navigation menu"
               className="group relative flex items-center justify-center bg-transparent transition-opacity duration-300 hover:opacity-85 cursor-pointer"
             >
-              <img
-                src="/brand-logo.png"
-                alt="Menu"
-                className={`h-6 sm:h-10 md:h-12 w-auto object-contain mix-blend-screen drop-shadow-[0_0_12px_rgba(177,115,240,0.35)] transition-all duration-300 group-hover:scale-105 ${
+              <ThreeCirclesLogo
+                glowIntensity="navbar"
+                className={`h-5 sm:h-8 md:h-9 w-auto transition-all duration-300 group-hover:scale-105 ${
                   isOpen ? 'opacity-0 scale-75' : 'opacity-100 scale-100'
                 }`}
               />

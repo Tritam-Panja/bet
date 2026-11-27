@@ -23,7 +23,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isEntered = true }) =>
           delay: 0.05,
           ease: [0.16, 1, 0.3, 1],
         }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 w-[300px] sm:w-[420px] md:w-[520px] lg:w-[620px] aspect-square pointer-events-auto z-0"
+        className="absolute top-[48%] md:top-[57%] left-1/2 -translate-x-1/2 w-[260px] sm:w-[400px] md:w-[520px] lg:w-[620px] aspect-square pointer-events-auto z-0"
       >
         <div className="w-full h-full relative flex items-center justify-center">
           <CrystalizedBall
@@ -74,7 +74,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isEntered = true }) =>
             initial={{ opacity: 0, y: 90, rotateX: 20 }}
             animate={isEntered ? { opacity: 1, y: 0, rotateX: 0 } : { opacity: 0, y: 90, rotateX: 20 }}
             transition={{ duration: 1.1, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="font-archivo text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[96px] font-black uppercase text-[#edebd6] drop-shadow-2xl"
+            className="font-archivo text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[78px] font-black uppercase text-[#edebd6] drop-shadow-2xl"
           >
             Bramha Evolving
           </motion.h1>
@@ -83,26 +83,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isEntered = true }) =>
             initial={{ opacity: 0, y: 90, rotateX: 20 }}
             animate={isEntered ? { opacity: 0.92, y: 0, rotateX: 0 } : { opacity: 0, y: 90, rotateX: 20 }}
             transition={{ duration: 1.1, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="font-archivo text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[96px] font-black uppercase text-[#edebd6]/90"
+            className="font-archivo text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[78px] font-black uppercase text-[#edebd6]/90"
           >
             Techinfra
           </motion.h1>
         </div>
-
-        {/* Supporting Proposition: The next big possibility will start with you */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={isEntered ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-          transition={{ duration: 1.0, delay: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-6 sm:mt-8 max-w-2xl"
-        >
-          <p className="font-archivo text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold uppercase text-[#edebd6]/80 tracking-tight leading-snug">
-            The next big possibility{' '}
-            <span className="text-[#B173F0] underline decoration-[#B173F0]/40 decoration-2 underline-offset-4">
-              will start with you
-            </span>
-          </p>
-        </motion.div>
       </div>
 
       {/* Hero Bottom Bar */}
@@ -110,8 +95,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isEntered = true }) =>
         initial={{ opacity: 0, y: 50, filter: 'blur(6px)' }}
         animate={isEntered ? { opacity: 1, y: 0, filter: 'blur(0px)' } : { opacity: 0, y: 50, filter: 'blur(6px)' }}
         transition={{ duration: 1.0, delay: 0.95, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 flex flex-col md:flex-row items-start md:items-end justify-end gap-8 pt-12 border-t border-white/10 mt-12 sm:mt-16"
+        className="relative z-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-5 md:gap-8 pt-6 sm:pt-8 md:pt-10 border-t border-white/10 mt-60 sm:mt-48 md:mt-16"
       >
+        {/* Supporting Proposition: Bottom-left corner */}
+        <div className="max-w-xl">
+          <p className="font-archivo text-xl sm:text-2xl md:text-3xl font-bold uppercase text-[#edebd6]/85 tracking-tight leading-snug">
+            The next big possibility{' '}
+            <span className="text-[#B173F0] underline decoration-[#B173F0]/40 decoration-2 underline-offset-4">
+              will start with you
+            </span>
+          </p>
+        </div>
+
         {/* Narrative bio paragraph */}
         <div className="max-w-md">
           <p className="font-inter text-base sm:text-lg text-[#edebd6]/80 font-normal leading-relaxed">

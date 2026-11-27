@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import DecryptedText from './DecryptedText';
 import { DirectorsSection } from './DirectorsSection';
+import { ThreeCirclesLogo } from './ThreeCirclesLogo';
 
 export const ContactFooter: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -133,7 +134,7 @@ export const ContactFooter: React.FC = () => {
         </div>
 
         {/* Newsletter Form */}
-        <div className="md:col-span-4 flex flex-col gap-3">
+        <div className="md:col-span-4 min-w-0 flex flex-col gap-3">
           <span className="font-mono-code text-xs uppercase tracking-widest text-[#B173F0]">
             Newsletter
           </span>
@@ -146,18 +147,18 @@ export const ContactFooter: React.FC = () => {
               Thank you for subscribing to our studio notes.
             </div>
           ) : (
-            <form onSubmit={handleSubscribe} className="flex items-center gap-2 mt-2">
+            <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-2.5 mt-2 w-full">
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="your@email.com"
-                className="flex-1 h-11 px-4 rounded-full bg-white/5 border border-white/10 text-xs font-mono-code text-[#edebd6] placeholder:text-white/30 focus:outline-none focus:border-[#B173F0] transition-colors duration-200"
+                className="w-full min-w-0 sm:flex-1 h-12 px-5 py-3 rounded-full bg-white/5 border border-white/10 text-sm font-mono-code text-[#edebd6] placeholder:text-white/35 focus:outline-none focus:border-[#B173F0] transition-colors duration-200"
               />
               <button
                 type="submit"
-                className="h-11 px-6 rounded-full bg-[#B173F0] hover:bg-[#edebd6] text-[#0a0a0c] font-mono-code text-xs font-bold uppercase tracking-wider transition-colors duration-300"
+                className="w-full sm:w-auto flex-none h-12 px-7 rounded-full bg-[#B173F0] hover:bg-[#edebd6] text-[#0a0a0c] font-mono-code text-xs font-bold uppercase tracking-wider transition-colors duration-300 cursor-pointer"
               >
                 Subscribe
               </button>
@@ -168,10 +169,9 @@ export const ContactFooter: React.FC = () => {
 
       {/* Massive Brand Symbol Watermark Display */}
       <div className="pt-24 sm:pt-36 pb-12 select-none overflow-hidden flex items-center justify-center">
-        <img
-          src="/brand-logo.png"
-          alt="BET"
-          className="w-full h-auto object-contain opacity-[0.20] brightness-110 mix-blend-screen pointer-events-none select-none"
+        <ThreeCirclesLogo
+          glowIntensity="footer"
+          className="w-full h-auto opacity-45 pointer-events-none select-none"
         />
       </div>
 

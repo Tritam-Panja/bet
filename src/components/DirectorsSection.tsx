@@ -45,14 +45,14 @@ export const DirectorsSection: React.FC<DirectorsSectionProps> = ({ embedded = f
   return (
     <section
       id="directors"
-      className={`relative w-full py-24 sm:py-32 border-t border-white/10 ${
+      className={`relative w-full py-16 sm:py-24 lg:py-32 border-t border-white/10 overflow-hidden ${
         embedded
           ? ''
           : 'px-6 sm:px-12 md:px-16 max-w-[1600px] mx-auto'
       }`}
     >
       {/* Section Header */}
-      <div className="flex items-center justify-between mb-16 sm:mb-20">
+      <div className="flex items-center justify-between mb-10 sm:mb-16 lg:mb-20">
         <div className="flex items-center gap-3">
           <span className="w-2 h-2 rounded-full bg-[#B173F0] animate-ping" />
           <span className="font-mono-code text-xs uppercase tracking-widest text-[#B173F0]">
@@ -65,9 +65,9 @@ export const DirectorsSection: React.FC<DirectorsSectionProps> = ({ embedded = f
       </div>
 
       {/* Main Director Showcase (Reference layout adapted to site design language) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-        {/* Left Column: Name, Divider, Designation & Bio */}
-        <div className="lg:col-span-6 flex flex-col justify-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-10 items-center">
+        {/* Left Column on Desktop, Below Portrait on Mobile: Name, Divider, Designation & Bio */}
+        <div className="lg:col-span-6 min-w-0 order-2 lg:order-1 flex flex-col justify-center">
           <AnimatePresence mode="wait">
             <motion.div
               key={director.id}
@@ -75,10 +75,10 @@ export const DirectorsSection: React.FC<DirectorsSectionProps> = ({ embedded = f
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col"
+              className="flex flex-col min-w-0"
             >
               {/* Stacked Bold Name */}
-              <h2 className="font-archivo text-5xl sm:text-6xl md:text-7xl xl:text-[84px] font-black uppercase tracking-tight text-[#B173F0] leading-[0.94] select-none">
+              <h2 className="font-archivo text-4xl sm:text-6xl md:text-7xl xl:text-[84px] font-black uppercase tracking-tight text-[#B173F0] leading-[0.94] select-none break-words">
                 <span className="block">
                   <DecryptedText
                     text={director.firstName}
@@ -110,29 +110,29 @@ export const DirectorsSection: React.FC<DirectorsSectionProps> = ({ embedded = f
               </h2>
 
               {/* Designation */}
-              <span className="mt-5 font-mono-code text-xs sm:text-sm uppercase tracking-[0.22em] text-[#B173F0]">
+              <span className="mt-3 sm:mt-5 font-mono-code text-[11px] sm:text-sm uppercase tracking-[0.2em] sm:tracking-[0.22em] text-[#B173F0]">
                 {director.designation}
               </span>
 
               {/* Signature Horizontal Divider Line */}
-              <div className="w-28 h-[1px] bg-[#B173F0]/60 my-6 sm:my-7" />
+              <div className="w-20 sm:w-28 h-[1px] bg-[#B173F0]/60 my-4 sm:my-7" />
 
               {/* Bio Copy */}
-              <p className="font-inter text-base sm:text-lg text-[#edebd6]/80 font-light leading-relaxed max-w-xl">
+              <p className="font-inter text-sm sm:text-lg text-[#edebd6]/80 font-light leading-relaxed max-w-xl">
                 {director.bio}
               </p>
             </motion.div>
           </AnimatePresence>
 
           {/* Director Switcher Controls */}
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-7 sm:mt-10 flex flex-wrap items-center justify-between lg:justify-start gap-3 sm:gap-4">
             <div className="flex items-center gap-2">
               {DIRECTORS.map((item, idx) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className={`px-4 py-2 rounded-full font-mono-code text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
+                  className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full font-mono-code text-[11px] sm:text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
                     idx === activeIndex
                       ? 'bg-[#B173F0] text-[#0a0a0c] font-bold shadow-[0_0_20px_rgba(177,115,240,0.4)]'
                       : 'bg-white/5 text-[#edebd6]/60 hover:text-[#edebd6] hover:bg-white/10 border border-white/10'
@@ -143,12 +143,12 @@ export const DirectorsSection: React.FC<DirectorsSectionProps> = ({ embedded = f
               ))}
             </div>
 
-            <div className="flex items-center gap-2 ml-auto sm:ml-2">
+            <div className="flex items-center gap-2 lg:ml-2">
               <button
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous director"
-                className="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:border-[#B173F0] hover:text-[#B173F0] text-[#edebd6] flex items-center justify-center transition-colors duration-200 cursor-pointer"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 bg-white/5 hover:border-[#B173F0] hover:text-[#B173F0] text-[#edebd6] flex items-center justify-center transition-colors duration-200 cursor-pointer"
               >
                 ←
               </button>
@@ -156,7 +156,7 @@ export const DirectorsSection: React.FC<DirectorsSectionProps> = ({ embedded = f
                 type="button"
                 onClick={handleNext}
                 aria-label="Next director"
-                className="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:border-[#B173F0] hover:text-[#B173F0] text-[#edebd6] flex items-center justify-center transition-colors duration-200 cursor-pointer"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 bg-white/5 hover:border-[#B173F0] hover:text-[#B173F0] text-[#edebd6] flex items-center justify-center transition-colors duration-200 cursor-pointer"
               >
                 →
               </button>
@@ -164,9 +164,9 @@ export const DirectorsSection: React.FC<DirectorsSectionProps> = ({ embedded = f
           </div>
         </div>
 
-        {/* Right Column: Framed Portrait (matching reference composition) */}
-        <div className="lg:col-span-5 flex items-center justify-center">
-          <div className="relative w-full max-w-[380px] sm:max-w-[420px] aspect-[4/5] pt-4 pl-4 sm:pt-6 sm:pl-6">
+        {/* Right Column on Desktop, Top on Mobile: Framed Portrait */}
+        <div className="lg:col-span-5 min-w-0 order-1 lg:order-2 flex items-center justify-center">
+          <div className="relative w-full max-w-[260px] sm:max-w-[360px] lg:max-w-[420px] aspect-[4/5] pt-3 pl-3 sm:pt-6 sm:pl-6">
             {/* Accent Rectangular Frame behind/offset around portrait */}
             <div
               aria-hidden="true"
