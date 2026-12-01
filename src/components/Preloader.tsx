@@ -8,6 +8,8 @@ interface PreloaderProps {
 
 export const Preloader: React.FC<PreloaderProps> = ({ onEnter }) => {
   const [line1Done, setLine1Done] = useState(false);
+  const [line2Done, setLine2Done] = useState(false);
+  const [shloka1Done, setShloka1Done] = useState(false);
   const [isRevealed, setIsRevealed] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
 
@@ -62,7 +64,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onEnter }) => {
                     characters="abcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+"
                     className="text-[#edebd6]"
                     cipherClassName="text-[#B173F0]"
-                    onComplete={() => setIsRevealed(true)}
+                    onComplete={() => setLine2Done(true)}
                   />
                 ) : (
                   <span className="opacity-0">evolving the world</span>
@@ -70,8 +72,42 @@ export const Preloader: React.FC<PreloaderProps> = ({ onEnter }) => {
               </h1>
             </div>
 
+            {/* Sanskrit Shloka with Cipher Text Reveal */}
+            <div className="mt-6 sm:mt-8 inline-flex flex-col items-stretch gap-2 sm:gap-4">
+              <p className="text-xl sm:text-3xl md:text-4xl font-bold tracking-[0.04em] [word-spacing:0.55em] sm:[word-spacing:0.95em] text-[#B173F0] leading-tight min-h-[1.25em] text-center">
+                {line2Done ? (
+                  <CipherTextReveal
+                    text="वयं जगतः विकासं कुर्वन्तः"
+                    speed={28}
+                    cipherCount={2}
+                    characters="अआइईउऊएऐओऔकखगघचछजझतथदधनपफबभमयरलवशषसह"
+                    className="text-[#B173F0]"
+                    cipherClassName="text-[#edebd6]/75"
+                    onComplete={() => setShloka1Done(true)}
+                  />
+                ) : (
+                  <span className="opacity-0">वयं जगतः विकासं कुर्वन्तः</span>
+                )}
+              </p>
+              <p className="text-xl sm:text-3xl md:text-4xl font-bold tracking-[0.04em] [word-spacing:0.55em] sm:[word-spacing:0.95em] text-[#B173F0] leading-tight min-h-[1.25em] text-right">
+                {shloka1Done ? (
+                  <CipherTextReveal
+                    text="निर्मातारः स्मः |"
+                    speed={28}
+                    cipherCount={2}
+                    characters="अआइईउऊएऐओऔकखगघचछजझतथदधनपफबभमयरलवशषसह"
+                    className="text-[#B173F0]"
+                    cipherClassName="text-[#edebd6]/75"
+                    onComplete={() => setIsRevealed(true)}
+                  />
+                ) : (
+                  <span className="opacity-0">निर्मातारः स्मः |</span>
+                )}
+              </p>
+            </div>
+
             {/* Enter Button */}
-            <div className="mt-12 sm:mt-14 h-16 flex items-center justify-center">
+            <div className="mt-8 sm:mt-10 h-16 flex items-center justify-center">
               {isRevealed && (
                 <button
                   type="button"
