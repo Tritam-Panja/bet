@@ -15,7 +15,7 @@ interface CustomCursorProps {
 }
 
 export const CustomCursor: React.FC<CustomCursorProps> = ({
-  color = 'rgb(177, 115, 240)',
+  color = 'rgb(82, 191, 224)',
   dotSize = 8,
   ringSize = 36,
   linkSize = 64,

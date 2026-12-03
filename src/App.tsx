@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { RingField } from './components/RingField';
 import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
@@ -13,11 +13,42 @@ import { ContactFooter } from './components/ContactFooter';
 import { Preloader } from './components/Preloader';
 
 function App() {
-  const [hasEntered, setHasEntered] = useState(false);
+  const [introStage, setIntroStage] = useState<'preloader' | 'video' | 'moving' | 'entered'>('preloader');
+  const [isMuted, setIsMuted] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const hasEntered = introStage === 'entered';
+  const showScene = introStage === 'moving' || introStage === 'entered';
 
   const handleEnter = () => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
-    setHasEntered(true);
+    setIntroStage('video');
+    if (videoRef.current) {
+      videoRef.current.currentTime = 0;
+      videoRef.current.play().catch(() => {});
+    }
+    if (audioRef.current) {
+      audioRef.current.volume = 0.45;
+      audioRef.current.muted = false;
+      audioRef.current.play().catch(() => {});
+    }
+  };
+
+  const handleToggleMute = () => {
+    setIsMuted((prev) => {
+      const next = !prev;
+      if (audioRef.current) {
+        audioRef.current.muted = next;
+        if (!next && audioRef.current.paused) {
+          audioRef.current.play().catch(() => {});
+        }
+      }
+      return next;
+    });
+  };
+
+  const handleVideoComplete = () => {
+    setIntroStage('moving');
   };
 
   useEffect(() => {
@@ -43,12 +74,13 @@ function App() {
       smoothWheel: true,
     });
 
+    let animId = 0;
     function raf(time: number) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      animId = requestAnimationFrame(raf);
     }
 
-    const animId = requestAnimationFrame(raf);
+    animId = requestAnimationFrame(raf);
 
     return () => {
       cancelAnimationFrame(animId);
@@ -57,28 +89,82 @@ function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen w-full bg-transparent text-[#edebd6] overflow-x-hidden selection:bg-[#B173F0] selection:text-[#0a0a0c]">
+    <div className="relative min-h-screen w-full bg-transparent text-[#edebd6] overflow-x-hidden selection:bg-[#52bfe0] selection:text-[#0a0a0c]">
+      {/* Global Looping Background Audio */}
+      <audio ref={audioRef} src="/bg-audio.mpeg" loop preload="auto" />
+
       {/* Intro Preloader with Cipher Text Reveal & Enter button */}
-      {!hasEntered && (
+      {introStage === 'preloader' && (
         <Preloader onEnter={handleEnter} />
       )}
 
-      {/* Ring Field Ambient Particle Background */}
-      <RingField
-        innerColor="#B173F0"
-        outerColor="#cfc6ff"
-        backgroundColor="#08080a"
-        ringCount={9}
-        speed={0.8}
-        waveIntensity={1.2}
-        particleCount={340}
-        grain={0.3}
-        interactive={true}
-      />
+      {/* Preloaded Intro Video (hidden during preloader so it buffers smoothly, shown on click) */}
+      <AnimatePresence>
+        {(introStage === 'preloader' || introStage === 'video') && (
+          <motion.div
+            key="intro-video"
+            initial={false}
+            animate={{ opacity: introStage === 'video' ? 1 : 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className={`fixed inset-0 bg-black flex items-center justify-center overflow-hidden ${
+              introStage === 'video' ? 'z-50 pointer-events-auto' : '-z-10 pointer-events-none'
+            }`}
+          >
+            <video
+              ref={videoRef}
+              src="/intro-animation.mp4"
+              preload="auto"
+              muted
+              playsInline
+              onEnded={handleVideoComplete}
+              className="w-full h-full object-contain"
+            />
+            {introStage === 'video' && (
+              <button
+                type="button"
+                onClick={handleVideoComplete}
+                className="absolute bottom-6 right-6 px-4 py-2 rounded-lg bg-white/10 hover:bg-[#52bfe0] text-[#edebd6] hover:text-[#0a0a0c] font-mono-code text-xs transition-colors duration-200 cursor-pointer"
+              >
+                Skip →
+              </button>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Center Logo Moving Upwards to Navbar Center (GPU transform-only for 60fps) */}
+      {introStage === 'moving' && (
+        <motion.img
+          src="/center-logo.png"
+          alt="Bramha Evolving Techinfra"
+          initial={{ y: '42vh', scale: 2.0, opacity: 1 }}
+          animate={{ y: 0, scale: 1, opacity: 1 }}
+          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+          onAnimationComplete={() => setIntroStage('entered')}
+          style={{ willChange: 'transform' }}
+          className="fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 z-50 h-10 sm:h-14 md:h-16 max-w-[60vw] sm:max-w-none w-auto object-contain brightness-110 contrast-125 mix-blend-screen pointer-events-none"
+        />
+      )}
+
+      {/* Ring Field Ambient Particle Background (deferred until intro video finishes) */}
+      {showScene && (
+        <RingField
+          innerColor="#52bfe0"
+          outerColor="#7ec8dd"
+          backgroundColor="#08080a"
+          ringCount={7}
+          speed={0.8}
+          waveIntensity={1.2}
+          particleCount={160}
+          grain={0.3}
+          interactive={true}
+        />
+      )}
 
       {/* Adaptive Custom Cursor */}
       <CustomCursor
-        color="rgb(177, 115, 240)"
+        color="rgb(82, 191, 224)"
         dotSize={8}
         ringSize={36}
         linkSize={64}
@@ -91,31 +177,33 @@ function App() {
       />
 
       {/* Top Navbar */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={hasEntered ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
-        transition={{ duration: 0.8, delay: 0.6 }}
-      >
-        <Navbar />
-      </motion.div>
+      {hasEntered && (
+        <Navbar
+          showCenterLogo={introStage === 'entered'}
+          isMuted={isMuted}
+          onToggleMute={handleToggleMute}
+        />
+      )}
 
-      {/* Main Content Sections: Hero sculpture arrives first from bottom */}
-      <main className="relative z-10 w-full flex flex-col">
-        <HeroSection isEntered={hasEntered} />
-        
-        <motion.div
-          initial={{ opacity: 0, y: 80 }}
-          animate={hasEntered ? { opacity: 1, y: 0 } : { opacity: 0, y: 80 }}
-          transition={{ duration: 1.0, delay: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col w-full"
-        >
-          <StudioSection />
-          <ServicesSection />
-          <WorkSection />
-          <ClientTicker />
-          <ContactFooter />
-        </motion.div>
-      </main>
+      {/* Main Content Sections: deferred until video finishes so playback stays 60fps */}
+      {showScene && (
+        <main className="relative z-10 w-full flex flex-col">
+          <HeroSection isEntered={hasEntered} />
+          
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={hasEntered ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+            transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col w-full"
+          >
+            <StudioSection />
+            <ServicesSection />
+            <WorkSection />
+            <ClientTicker />
+            <ContactFooter />
+          </motion.div>
+        </main>
+      )}
     </div>
   );
 }

@@ -21,10 +21,10 @@ const DIRECTORS: Director[] = [
     lastName: 'Godse',
     designation: 'Founder, Director & CEO',
     bio: `I'm Chirag Godse, Founder, Director and CEO of Bramha Evolving Techinfra. My team and I are working on future technologies, including renewable energy and robotics, with a vision to create practical innovations that make the world a better place. Today, we also help businesses through web and software development and AI automation.`,
-    image: '/directors/chirag-godse.png',
-    imageFit: 'contain',
-    imagePosition: 'center center',
-    imageBgClass: 'bg-white p-2',
+    image: '/directors/chirag-godse.jpg',
+    imageFit: 'cover',
+    imagePosition: 'center top',
+    imageBgClass: 'bg-white',
   },
   {
     id: 'ujas-shah',
@@ -60,8 +60,8 @@ export const DirectorsSection: React.FC<DirectorsSectionProps> = ({ embedded = f
       {/* Section Header */}
       <div className="flex items-center justify-between mb-10 sm:mb-16 lg:mb-20">
         <div className="flex items-center gap-3">
-          <span className="w-2 h-2 rounded-full bg-[#B173F0] animate-ping" />
-          <span className="font-mono-code text-xs uppercase tracking-widest text-[#B173F0]">
+          <span className="w-2 h-2 rounded-full bg-[#52bfe0] animate-ping" />
+          <span className="font-mono-code text-xs uppercase tracking-widest text-[#52bfe0]">
             (04) — Leadership
           </span>
         </div>
@@ -84,7 +84,7 @@ export const DirectorsSection: React.FC<DirectorsSectionProps> = ({ embedded = f
               className="flex flex-col min-w-0"
             >
               {/* Stacked Bold Name */}
-              <h2 className="font-archivo text-4xl sm:text-6xl md:text-7xl xl:text-[84px] font-black uppercase tracking-tight text-[#B173F0] leading-[0.94] select-none break-words">
+              <h2 className="font-archivo text-4xl sm:text-6xl md:text-7xl xl:text-[84px] font-black uppercase tracking-tight text-[#52bfe0] leading-[0.94] select-none break-words">
                 <span className="block">
                   <DecryptedText
                     text={director.firstName}
@@ -95,7 +95,7 @@ export const DirectorsSection: React.FC<DirectorsSectionProps> = ({ embedded = f
                     speed={35}
                     maxIterations={10}
                     scrambleColor="#edebd6"
-                    className="text-[#B173F0]"
+                    className="text-[#52bfe0]"
                     encryptedClassName="text-[#edebd6]/60 font-mono-code"
                   />
                 </span>
@@ -108,20 +108,20 @@ export const DirectorsSection: React.FC<DirectorsSectionProps> = ({ embedded = f
                     revealDirection="start"
                     speed={35}
                     maxIterations={10}
-                    scrambleColor="#B173F0"
+                    scrambleColor="#52bfe0"
                     className="text-[#edebd6]"
-                    encryptedClassName="text-[#B173F0]/70 font-mono-code"
+                    encryptedClassName="text-[#52bfe0]/70 font-mono-code"
                   />
                 </span>
               </h2>
 
               {/* Designation */}
-              <span className="mt-3 sm:mt-5 font-mono-code text-[11px] sm:text-sm uppercase tracking-[0.2em] sm:tracking-[0.22em] text-[#B173F0]">
+              <span className="mt-3 sm:mt-5 font-mono-code text-[11px] sm:text-sm uppercase tracking-[0.2em] sm:tracking-[0.22em] text-[#52bfe0]">
                 {director.designation}
               </span>
 
               {/* Signature Horizontal Divider Line */}
-              <div className="w-20 sm:w-28 h-[1px] bg-[#B173F0]/60 my-4 sm:my-7" />
+              <div className="w-20 sm:w-28 h-[1px] bg-[#52bfe0]/60 my-4 sm:my-7" />
 
               {/* Bio Copy */}
               <p className="font-inter text-sm sm:text-lg text-[#edebd6]/80 font-light leading-relaxed max-w-xl text-pretty">
@@ -139,7 +139,7 @@ export const DirectorsSection: React.FC<DirectorsSectionProps> = ({ embedded = f
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full font-mono-code text-[11px] sm:text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${idx === activeIndex
-                      ? 'bg-[#B173F0] text-[#0a0a0c] font-bold shadow-[0_0_20px_rgba(177,115,240,0.4)]'
+                      ? 'bg-[#52bfe0] text-[#0a0a0c] font-bold shadow-[0_0_20px_rgba(82, 191, 224,0.4)]'
                       : 'bg-white/5 text-[#edebd6]/60 hover:text-[#edebd6] hover:bg-white/10 border border-white/10'
                     }`}
                 >
@@ -153,7 +153,7 @@ export const DirectorsSection: React.FC<DirectorsSectionProps> = ({ embedded = f
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous director"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 bg-white/5 hover:border-[#B173F0] hover:text-[#B173F0] text-[#edebd6] flex items-center justify-center transition-colors duration-200 cursor-pointer"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 bg-white/5 hover:border-[#52bfe0] hover:text-[#52bfe0] text-[#edebd6] flex items-center justify-center transition-colors duration-200 cursor-pointer"
               >
                 ←
               </button>
@@ -161,7 +161,7 @@ export const DirectorsSection: React.FC<DirectorsSectionProps> = ({ embedded = f
                 type="button"
                 onClick={handleNext}
                 aria-label="Next director"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 bg-white/5 hover:border-[#B173F0] hover:text-[#B173F0] text-[#edebd6] flex items-center justify-center transition-colors duration-200 cursor-pointer"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 bg-white/5 hover:border-[#52bfe0] hover:text-[#52bfe0] text-[#edebd6] flex items-center justify-center transition-colors duration-200 cursor-pointer"
               >
                 →
               </button>
@@ -175,7 +175,7 @@ export const DirectorsSection: React.FC<DirectorsSectionProps> = ({ embedded = f
             {/* Accent Rectangular Frame behind/offset around portrait */}
             <div
               aria-hidden="true"
-              className="absolute top-0 left-0 right-6 bottom-6 border border-[#B173F0]/65 pointer-events-none"
+              className="absolute top-0 left-0 right-6 bottom-6 border border-[#52bfe0]/65 pointer-events-none"
             />
 
             {/* Portrait Container */}
@@ -210,7 +210,7 @@ export const DirectorsSection: React.FC<DirectorsSectionProps> = ({ embedded = f
               onClick={() => setActiveIndex(idx)}
               aria-label={`Select ${item.firstName} ${item.lastName}`}
               className={`w-2.5 h-2.5 rounded-full transition-all duration-300 cursor-pointer ${idx === activeIndex
-                  ? 'bg-[#B173F0] scale-125 shadow-[0_0_12px_rgba(177,115,240,0.85)]'
+                  ? 'bg-[#52bfe0] scale-125 shadow-[0_0_12px_rgba(82, 191, 224,0.85)]'
                   : 'bg-white/25 hover:bg-white/60'
                 }`}
             />

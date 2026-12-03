@@ -22,7 +22,7 @@ export const ContactFooter: React.FC = () => {
     <footer id="contact" className="relative w-full pt-28 sm:pt-36 pb-12 px-6 sm:px-12 md:px-16 max-w-[1600px] mx-auto border-t border-white/10">
       {/* Contact Section Header */}
       <div className="flex items-center justify-between mb-16">
-        <span className="font-mono-code text-xs uppercase tracking-widest text-[#B173F0]">
+        <span className="font-mono-code text-xs uppercase tracking-widest text-[#52bfe0]">
           (03) — Start a project
         </span>
         <span className="font-mono-code text-xs uppercase tracking-widest text-white/40">
@@ -48,12 +48,12 @@ export const ContactFooter: React.FC = () => {
               speed={45}
               maxIterations={12}
               hoverRadius={100}
-              scrambleColor="#B173F0"
+              scrambleColor="#52bfe0"
               loop={false}
               useOriginalCharsOnly={false}
               characters="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+"
               className="text-[#edebd6]"
-              encryptedClassName="text-[#B173F0]/70 font-mono-code"
+              encryptedClassName="text-[#52bfe0]/70 font-mono-code"
               clickMode="once"
             />
           </h2>
@@ -68,9 +68,9 @@ export const ContactFooter: React.FC = () => {
             }
             target={isMobile ? undefined : '_blank'}
             rel={isMobile ? undefined : 'noopener noreferrer'}
-            className="group inline-flex items-center gap-3 sm:gap-4 text-lg sm:text-4xl md:text-5xl font-mono-code uppercase text-[#B173F0] hover:text-[#edebd6] transition-colors duration-300 break-all"
+            className="group inline-flex items-center gap-3 sm:gap-4 text-lg sm:text-4xl md:text-5xl font-mono-code uppercase text-[#52bfe0] hover:text-[#edebd6] transition-colors duration-300 break-all"
           >
-            <span className="underline decoration-[#B173F0]/40 underline-offset-8">
+            <span className="underline decoration-[#52bfe0]/40 underline-offset-8">
               bramha030405@gmail.com
             </span>
             <span className="inline-block flex-none transform group-hover:translate-x-2 group-hover:-translate-y-2 transition-transform duration-300">
@@ -87,14 +87,14 @@ export const ContactFooter: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pt-16 border-t border-white/10">
         {/* Studio Info */}
         <div className="md:col-span-4 flex flex-col gap-3">
-          <span className="font-mono-code text-xs uppercase tracking-widest text-[#B173F0]">
+          <span className="font-mono-code text-xs uppercase tracking-widest text-[#52bfe0]">
             Studio
           </span>
           <p className="font-inter text-sm sm:text-base text-[#edebd6]/80 leading-relaxed font-light">
             103 Upper, Andheri Industrial Estate,<br />
             Off Veera Desai Road, Near Yash Raj Films, Opp Chitrakoot Banquets,<br />
             Andheri West, Mumbai 400053<br />
-            <a href="tel:+918169173447" className="hover:text-[#B173F0] transition-colors duration-200 inline-block mt-1">
+            <a href="tel:+918169173447" className="hover:text-[#52bfe0] transition-colors duration-200 inline-block mt-1">
               +91 816 917 3447
             </a>
           </p>
@@ -102,7 +102,7 @@ export const ContactFooter: React.FC = () => {
 
         {/* Social Links */}
         <div className="md:col-span-4 flex flex-col gap-3">
-          <span className="font-mono-code text-xs uppercase tracking-widest text-[#B173F0]">
+          <span className="font-mono-code text-xs uppercase tracking-widest text-[#52bfe0]">
             Follow
           </span>
           <div className="flex flex-col gap-2 font-mono-code text-sm text-[#edebd6]/80">
@@ -110,7 +110,7 @@ export const ContactFooter: React.FC = () => {
               href="https://www.instagram.com/bramhaevolvingtechinfra?utm_source=ig_web_button_share_sheet&cnvx=ZDNlZDc0MzIxNw=="
               target="_blank"
               rel="noreferrer"
-              className="hover:text-[#B173F0] transition-colors duration-200"
+              className="hover:text-[#52bfe0] transition-colors duration-200"
             >
               Instagram ↗
             </a>
@@ -118,7 +118,7 @@ export const ContactFooter: React.FC = () => {
               href="https://linkedin.com"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-[#B173F0] transition-colors duration-200"
+              className="hover:text-[#52bfe0] transition-colors duration-200"
             >
               LinkedIn ↗
             </a>
@@ -126,7 +126,7 @@ export const ContactFooter: React.FC = () => {
               href="https://wa.me/918169173447?text=Hey!%20I've%20got%20a%20bold%20idea%20!!"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-[#B173F0] transition-colors duration-200"
+              className="hover:text-[#52bfe0] transition-colors duration-200"
             >
               WhatsApp ↗
             </a>
@@ -135,7 +135,7 @@ export const ContactFooter: React.FC = () => {
 
         {/* Newsletter Form */}
         <div className="md:col-span-4 min-w-0 flex flex-col gap-3">
-          <span className="font-mono-code text-xs uppercase tracking-widest text-[#B173F0]">
+          <span className="font-mono-code text-xs uppercase tracking-widest text-[#52bfe0]">
             Newsletter
           </span>
           <p className="font-inter text-sm text-[#edebd6]/70 font-light">
@@ -143,7 +143,7 @@ export const ContactFooter: React.FC = () => {
           </p>
 
           {subscribed ? (
-            <div className="p-4 rounded-xl bg-[#B173F0]/10 border border-[#B173F0]/30 text-[#B173F0] font-mono-code text-xs">
+            <div className="p-4 rounded-xl bg-[#52bfe0]/10 border border-[#52bfe0]/30 text-[#52bfe0] font-mono-code text-xs">
               Thank you for subscribing to our studio notes.
             </div>
           ) : (
@@ -154,11 +154,11 @@ export const ContactFooter: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="your@email.com"
-                className="w-full min-w-0 sm:flex-1 h-12 px-5 py-3 rounded-full bg-white/5 border border-white/10 text-sm font-mono-code text-[#edebd6] placeholder:text-white/35 focus:outline-none focus:border-[#B173F0] transition-colors duration-200"
+                className="w-full min-w-0 sm:flex-1 h-12 px-5 py-3 rounded-full bg-white/5 border border-white/10 text-sm font-mono-code text-[#edebd6] placeholder:text-white/35 focus:outline-none focus:border-[#52bfe0] transition-colors duration-200"
               />
               <button
                 type="submit"
-                className="w-full sm:w-auto flex-none h-12 px-7 rounded-full bg-[#B173F0] hover:bg-[#edebd6] text-[#0a0a0c] font-mono-code text-xs font-bold uppercase tracking-wider transition-colors duration-300 cursor-pointer"
+                className="w-full sm:w-auto flex-none h-12 px-7 rounded-full bg-[#52bfe0] hover:bg-[#edebd6] text-[#0a0a0c] font-mono-code text-xs font-bold uppercase tracking-wider transition-colors duration-300 cursor-pointer"
               >
                 Subscribe
               </button>

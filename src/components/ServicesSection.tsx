@@ -35,7 +35,7 @@ export const ServicesSection: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-20 sm:mb-28">
         <div>
-          <span className="font-mono-code text-xs uppercase tracking-widest text-[#B173F0] block mb-3">
+          <span className="font-mono-code text-xs uppercase tracking-widest text-[#52bfe0] block mb-3">
             (02) — What we do
           </span>
           <h2 className="font-archivo text-4xl sm:text-6xl md:text-7xl font-extrabold uppercase tracking-tight text-[#edebd6]">
@@ -48,12 +48,12 @@ export const ServicesSection: React.FC = () => {
               speed={45}
               maxIterations={12}
               hoverRadius={80}
-              scrambleColor="#B173F0"
+              scrambleColor="#52bfe0"
               loop={false}
               useOriginalCharsOnly={false}
               characters="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+"
               className="text-[#edebd6]"
-              encryptedClassName="text-[#B173F0]/70 font-mono-code"
+              encryptedClassName="text-[#52bfe0]/70 font-mono-code"
               clickMode="once"
             />
           </h2>
@@ -92,14 +92,14 @@ export const ServicesSection: React.FC = () => {
               transition: { duration: 0.3, ease: 'easeOut' },
             }}
             style={{ transformStyle: 'preserve-3d', backfaceVisibility: 'hidden' }}
-            className="group relative overflow-hidden p-6 sm:p-8 rounded-2xl bg-[#141418]/60 hover:bg-[#181820]/90 border border-white/10 hover:border-[#B173F0]/50 shadow-[0_4px_25px_rgba(0,0,0,0.4)] hover:shadow-[0_16px_50px_rgba(177,115,240,0.18)] transition-all duration-300 flex flex-col justify-between"
+            className="group relative overflow-hidden p-6 sm:p-8 rounded-2xl bg-[#141418]/60 hover:bg-[#181820]/90 border border-white/10 hover:border-[#52bfe0]/50 shadow-[0_4px_25px_rgba(0,0,0,0.4)] hover:shadow-[0_16px_50px_rgba(82, 191, 224,0.18)] transition-all duration-300 flex flex-col justify-between"
           >
             {/* Ambient Card Reveal Glow */}
-            <div className="absolute top-0 right-0 w-44 h-44 bg-gradient-to-br from-[#B173F0]/10 via-transparent to-transparent rounded-full blur-2xl pointer-events-none group-hover:scale-150 transition-transform duration-700" />
+            <div className="absolute top-0 right-0 w-44 h-44 bg-gradient-to-br from-[#52bfe0]/10 via-transparent to-transparent rounded-full blur-2xl pointer-events-none group-hover:scale-150 transition-transform duration-700" />
 
             <div className="relative z-10">
               <div className="flex items-center justify-between pb-5 mb-5 border-b border-white/10">
-                <span className="font-mono-code text-xs text-[#B173F0] font-bold tracking-wider">
+                <span className="font-mono-code text-xs text-[#52bfe0] font-bold tracking-wider">
                   {srv.num}
                 </span>
                 <span className="font-mono-code text-[11px] text-white/40 uppercase tracking-widest">
@@ -107,7 +107,7 @@ export const ServicesSection: React.FC = () => {
                 </span>
               </div>
 
-              <h3 className="font-archivo text-xl sm:text-2xl lg:text-[26px] font-bold uppercase text-[#edebd6] group-hover:text-[#B173F0] transition-colors duration-300 tracking-tight">
+              <h3 className="font-archivo text-xl sm:text-2xl lg:text-[26px] font-bold uppercase text-[#edebd6] group-hover:text-[#52bfe0] transition-colors duration-300 tracking-tight">
                 {srv.title}
               </h3>
 
@@ -123,7 +123,7 @@ export const ServicesSection: React.FC = () => {
                   key={item}
                   className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 group-hover:bg-white/[0.08] text-[#edebd6]/80 text-[11px] font-mono-code tracking-wide border border-white/5 transition-colors duration-200"
                 >
-                  <span className="text-[#B173F0] font-bold">+</span>
+                  <span className="text-[#52bfe0] font-bold">+</span>
                   <span>{item}</span>
                 </div>
               ))}
@@ -139,7 +139,7 @@ export const ServicesSection: React.FC = () => {
         </h4>
         <a
           href="#contact"
-          className="inline-flex items-center gap-2 font-mono-code text-xs font-bold uppercase tracking-wider text-[#B173F0] hover:text-[#edebd6] transition-colors duration-300"
+          className="inline-flex items-center gap-2 font-mono-code text-xs font-bold uppercase tracking-wider text-[#52bfe0] hover:text-[#edebd6] transition-colors duration-300"
         >
           Tell us about it <span>→</span>
         </a>

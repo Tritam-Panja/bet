@@ -1,8 +1,18 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ThreeCirclesLogo } from './ThreeCirclesLogo';
+import { Volume2, VolumeX } from 'lucide-react';
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  showCenterLogo?: boolean;
+  isMuted?: boolean;
+  onToggleMute?: () => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({
+  showCenterLogo = true,
+  isMuted = false,
+  onToggleMute,
+}) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const navLinks = [
@@ -15,18 +25,20 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-3 sm:px-5 py-3 sm:py-4 pointer-events-none">
-      <div className="w-full max-w-[1600px] flex items-center justify-between pointer-events-auto">
-        {/* Brand */}
-        <a
-          href="#"
-          className="flex items-center gap-4 group transition-opacity duration-300 hover:opacity-85"
-        >
-          <img
-            src="/bet-logo-navbar.png"
-            alt="Bramha Evolving Techinfra Logo"
-            className="h-10 sm:h-16 md:h-20 w-auto object-contain drop-shadow-[0_0_14px_rgba(177,115,240,0.35)] transition-transform duration-300 group-hover:scale-105"
-          />
-        </a>
+      <div className="w-full max-w-[1600px] flex items-center justify-end pointer-events-auto">
+        {/* Center Logo (glides here after intro video) */}
+        {showCenterLogo && (
+          <a
+            href="#"
+            className="absolute left-1/2 -translate-x-1/2 top-3 sm:top-4 pointer-events-auto mix-blend-screen"
+          >
+            <img
+              src="/center-logo.png"
+              alt="Bramha Evolving Techinfra"
+              className="h-10 sm:h-14 md:h-16 max-w-[60vw] sm:max-w-none w-auto object-contain brightness-110 contrast-125 mix-blend-screen"
+            />
+          </a>
+        )}
 
         {/* Right side Menu Toggle & Expandable Links */}
         <div className="relative flex items-center">
@@ -53,7 +65,7 @@ export const Navbar: React.FC = () => {
                         key={link.label}
                         href={link.href}
                         onClick={() => setIsOpen(false)}
-                        className="px-4 py-2 rounded-full text-xs font-mono-code tracking-wider uppercase text-[#edebd6]/70 hover:text-[#0a0a0c] hover:bg-[#B173F0] transition-all duration-300"
+                        className="px-4 py-2 rounded-full text-xs font-mono-code tracking-wider uppercase text-[#edebd6]/70 hover:text-[#0a0a0c] hover:bg-[#52bfe0] transition-all duration-300"
                       >
                         {link.label}
                       </a>
@@ -63,25 +75,25 @@ export const Navbar: React.FC = () => {
               )}
             </AnimatePresence>
 
-            {/* Custom Logo Menu Toggle Button */}
+            {/* Background Audio Toggle */}
+            {onToggleMute && (
+              <button
+                type="button"
+                onClick={onToggleMute}
+                aria-label={isMuted ? 'Unmute background audio' : 'Mute background audio'}
+                className="flex items-center justify-center w-9 h-9 mr-2 rounded-lg bg-[#111114]/90 border border-white/[0.08] hover:border-[#52bfe0]/50 text-[#edebd6]/80 hover:text-[#52bfe0] transition-colors duration-200 cursor-pointer"
+              >
+                {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+              </button>
+            )}
+
+            {/* Clean Menu Toggle Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle navigation menu"
-              className="group relative flex items-center justify-center bg-transparent transition-opacity duration-300 hover:opacity-85 cursor-pointer"
+              className="group relative flex items-center justify-center px-3.5 py-2 rounded-lg bg-[#111114]/90 border border-white/[0.08] hover:border-[#52bfe0]/50 text-xs font-mono-code text-[#edebd6] hover:text-[#52bfe0] transition-colors duration-200 cursor-pointer"
             >
-              <ThreeCirclesLogo
-                glowIntensity="navbar"
-                className={`h-5 sm:h-8 md:h-9 w-auto transition-all duration-300 group-hover:scale-105 ${
-                  isOpen ? 'opacity-0 scale-75' : 'opacity-100 scale-100'
-                }`}
-              />
-              <span
-                className={`absolute font-mono-code text-sm font-bold tracking-widest text-[#edebd6] group-hover:text-[#B173F0] uppercase transition-all duration-300 ${
-                  isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-75 pointer-events-none'
-                }`}
-              >
-                ✕
-              </span>
+              <span>{isOpen ? '✕' : 'Menu'}</span>
             </button>
           </div>
 
@@ -100,7 +112,7 @@ export const Navbar: React.FC = () => {
                     key={link.label}
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className="font-inter text-lg font-semibold py-2.5 px-3 rounded-lg text-[#edebd6] hover:text-[#0a0a0c] hover:bg-[#B173F0] transition-all duration-200"
+                    className="font-inter text-lg font-semibold py-2.5 px-3 rounded-lg text-[#edebd6] hover:text-[#0a0a0c] hover:bg-[#52bfe0] transition-all duration-200"
                   >
                     {link.label}
                   </a>

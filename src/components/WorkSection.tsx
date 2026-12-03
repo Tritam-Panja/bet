@@ -83,7 +83,7 @@ export const WorkSection: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 sm:mb-24">
         <div>
-          <span className="font-mono-code text-xs uppercase tracking-widest text-[#B173F0] block mb-3">
+          <span className="font-mono-code text-xs uppercase tracking-widest text-[#52bfe0] block mb-3">
             (03) — Selected work
           </span>
           <h2 className="font-archivo text-4xl sm:text-6xl md:text-7xl font-extrabold uppercase tracking-tight text-[#edebd6]">
@@ -96,12 +96,12 @@ export const WorkSection: React.FC = () => {
               speed={45}
               maxIterations={12}
               hoverRadius={80}
-              scrambleColor="#B173F0"
+              scrambleColor="#52bfe0"
               loop={false}
               useOriginalCharsOnly={false}
               characters="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+"
               className="text-[#edebd6]"
-              encryptedClassName="text-[#B173F0]/70 font-mono-code"
+              encryptedClassName="text-[#52bfe0]/70 font-mono-code"
               clickMode="once"
             />
           </h2>
@@ -115,7 +115,7 @@ export const WorkSection: React.FC = () => {
               onClick={() => handleCategoryChange(cat)}
               className={`px-4 py-1.5 rounded-full text-xs font-mono-code uppercase tracking-wider transition-all duration-300 ${
                 activeCategory === cat
-                  ? 'bg-[#B173F0] text-[#0a0a0c] font-bold'
+                  ? 'bg-[#52bfe0] text-[#0a0a0c] font-bold'
                   : 'bg-white/5 text-[#edebd6]/60 hover:text-[#edebd6] hover:bg-white/10'
               }`}
             >
@@ -164,11 +164,11 @@ export const WorkSection: React.FC = () => {
                 />
                 <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3">
                   <span
-                    className="h-6 w-[3px] flex-none rounded-full bg-[#B173F0]"
-                    style={{ boxShadow: '0 0 12px rgba(177,115,240,0.65)' }}
+                    className="h-6 w-[3px] flex-none rounded-full bg-[#52bfe0]"
+                    style={{ boxShadow: '0 0 12px rgba(82, 191, 224,0.65)' }}
                   />
                   <div className="min-w-0">
-                    <div className="font-mono-code text-[10px] uppercase tracking-widest text-[#B173F0]">
+                    <div className="font-mono-code text-[10px] uppercase tracking-widest text-[#52bfe0]">
                       {project.client} — {project.year}
                     </div>
                     <div className="font-archivo text-lg font-bold text-[#edebd6] truncate">
@@ -192,7 +192,7 @@ export const WorkSection: React.FC = () => {
                   aria-label={`Go to ${project.title}`}
                   onClick={() => setMobileIndex(idx)}
                   className={`h-2 rounded-full transition-all duration-300 ${
-                    idx === safeIndex ? 'w-6 bg-[#B173F0]' : 'w-2 bg-white/25'
+                    idx === safeIndex ? 'w-6 bg-[#52bfe0]' : 'w-2 bg-white/25'
                   }`}
                 />
               ))}
@@ -232,7 +232,7 @@ export const WorkSection: React.FC = () => {
           defaultIndex={Math.min(1, filteredProjects.length - 1)}
           expandRatio={0.52}
           trigger="hover"
-          accentColor="#B173F0"
+          accentColor="#52bfe0"
           overlayColor="#060010"
           textColor="#edebd6"
           grayscale

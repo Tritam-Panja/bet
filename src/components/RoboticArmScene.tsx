@@ -25,8 +25,11 @@ export const RoboticArmScene: React.FC = () => {
     const hud = hudRef.current;
     if (!cv || !hud) return;
 
-    const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
-    R.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    const isMobile =
+      /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 768;
+
+    const R = new THREE.WebGLRenderer({ canvas: cv, antialias: !isMobile, powerPreference: 'high-performance' });
+    R.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.15 : 1.5));
     R.shadowMap.enabled = true;
     R.shadowMap.type = THREE.PCFSoftShadowMap;
     R.toneMapping = THREE.ACESFilmicToneMapping;
@@ -98,7 +101,7 @@ export const RoboticArmScene: React.FC = () => {
     );
     [
       [0xffffff, 0, 30, 10, 30, 8],
-      [0x8a4dff, -30, 10, 0, 8, 30],
+      [0x52bfe0, -30, 10, 0, 8, 30],
       [0x38d6ff, 30, 10, -5, 8, 30],
       [0xc6ff1a, 0, 6, -30, 25, 6],
       [0xffffff, 0, 12, 30, 20, 6],
@@ -121,7 +124,7 @@ export const RoboticArmScene: React.FC = () => {
     const key = new THREE.DirectionalLight(0xfff0e0, 2.2);
     key.position.set(8, 14, 9);
     key.castShadow = true;
-    key.shadow.mapSize.set(2048, 2048);
+    key.shadow.mapSize.set(isMobile ? 512 : 1024, isMobile ? 512 : 1024);
     Object.assign(key.shadow.camera, {
       left: -16,
       right: 16,
@@ -133,7 +136,7 @@ export const RoboticArmScene: React.FC = () => {
     key.shadow.bias = -0.0006;
     sc.add(key);
 
-    const pl = new THREE.PointLight(0x8a4dff, 1.6, 30);
+    const pl = new THREE.PointLight(0x52bfe0, 1.6, 30);
     pl.position.set(3, 5, 4);
     sc.add(pl);
     sc.add(new THREE.HemisphereLight(0x6a5aa0, 0x120a20, 0.5));
@@ -146,7 +149,7 @@ export const RoboticArmScene: React.FC = () => {
       new THREE.MeshStandardMaterial({ color: 0x111111, emissive: c, emissiveIntensity: 2.4 });
     const lime = neon(0xc6ff1a);
     const cyan = neon(0x38d6ff);
-    const vio = neon(0x8a4dff);
+    const vio = neon(0x52bfe0);
 
     const add = (
       p: THREE.Object3D,
@@ -261,7 +264,7 @@ export const RoboticArmScene: React.FC = () => {
     const GY = 3;
     const GZ = -6.35;
     const gears: THREE.Group[] = [];
-    const cols = [0xc6ff1a, 0x38d6ff, 0x8a4dff, 0x38d6ff];
+    const cols = [0xc6ff1a, 0x38d6ff, 0x52bfe0, 0x38d6ff];
     for (let i = 1; i < 4; i++) GX[i] = GX[i - 1] + ((N[i - 1] + N[i]) * M) / 2;
     N.forEach((n, i) => {
       const g = gearG(n, M, 0.5, cols[i]);
@@ -324,7 +327,7 @@ export const RoboticArmScene: React.FC = () => {
     flatBig.rotation.x = -PI / 2;
     flatBig.position.y = 0.02;
     arm.add(flatBig);
-    const big = gearG(30, 0.1, 0.16, 0x8a4dff);
+    const big = gearG(30, 0.1, 0.16, 0x52bfe0);
     flatBig.add(big);
 
     const flatPin = new THREE.Group();
@@ -396,12 +399,12 @@ export const RoboticArmScene: React.FC = () => {
 
     const cg = B(0.8, 0.8, 0.8);
     const cm = new THREE.MeshStandardMaterial({
-      color: 0x6a35e8,
+      color: 0x52bfe0,
       metalness: 0.4,
       roughness: 0.28,
-      emissive: 0x1a0a40,
+      emissive: 0x081e26,
     });
-    const em = new THREE.LineBasicMaterial({ color: 0xcbb0ff });
+    const em = new THREE.LineBasicMaterial({ color: 0x7ec8dd });
 
     function mkCube(x: number): CubeItem {
       const m = new THREE.Mesh(cg, cm);
@@ -596,11 +599,11 @@ export const RoboticArmScene: React.FC = () => {
 
   return (
     <div className="w-full flex flex-col items-center">
-      <div className="relative w-full rounded-2xl overflow-hidden border border-[#B173F0]/30 shadow-[0_0_40px_rgba(177,115,240,0.18)] bg-[#07040f]">
+      <div className="relative w-full rounded-2xl overflow-hidden border border-[#52bfe0]/30 shadow-[0_0_40px_rgba(82, 191, 224,0.18)] bg-[#07040f]">
         <canvas
           ref={canvasRef}
           aria-label="3D robotic arm moving cubes from a conveyor to a bin, with a meshing steel gear train"
-          className="block w-full aspect-[16/10] touch-none cursor-grab active:cursor-grabbing"
+          className="block w-full aspect-[16/10] touch-pan-y cursor-grab active:cursor-grabbing"
         />
         <div
           ref={hudRef}
@@ -622,13 +625,13 @@ export const RoboticArmScene: React.FC = () => {
               step="0.1"
               value={speed}
               onChange={(e) => setSpeed(Number(e.target.value))}
-              className="w-20 accent-[#B173F0] cursor-pointer"
+              className="w-20 accent-[#52bfe0] cursor-pointer"
             />
           </label>
           <button
             type="button"
             onClick={() => setPaused((prev) => !prev)}
-            className="px-3.5 py-1 rounded-full bg-white/5 hover:bg-[#B173F0] hover:text-[#0a0a0c] border border-[#B173F0]/40 text-xs font-mono-code uppercase tracking-wider text-[#edebd6] transition-colors duration-200 cursor-pointer"
+            className="px-3.5 py-1 rounded-full bg-white/5 hover:bg-[#52bfe0] hover:text-[#0a0a0c] border border-[#52bfe0]/40 text-xs font-mono-code uppercase tracking-wider text-[#edebd6] transition-colors duration-200 cursor-pointer"
           >
             {paused ? 'Play' : 'Pause'}
           </button>

@@ -5,8 +5,8 @@
     --bg-base: #0a0a0c;
     --text-primary: #edebd6;
     --text-muted: rgba(237, 235, 214, 0.55);
-    --accent: #B173F0;
-    --accent-light: #cfc6ff;
+    --accent: #52bfe0;
+    --accent-light: #7ec8dd;
     --border-line: rgba(255, 255, 255, 0.08);
   }
 
@@ -30,9 +30,14 @@
   font-family: 'Inter Tight', sans-serif;
 }
 
-/* Lenis styles */
+/* Lenis & mobile touch scroll styles */
 html, body {
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+a, button {
+  touch-action: manipulation;
 }
 
 html.lenis, html.lenis body {
