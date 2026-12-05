@@ -143,7 +143,7 @@ function App() {
           transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
           onAnimationComplete={() => setIntroStage('entered')}
           style={{ willChange: 'transform' }}
-          className="fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 z-50 h-10 sm:h-14 md:h-16 max-w-[60vw] sm:max-w-none w-auto object-contain brightness-110 contrast-125 mix-blend-screen pointer-events-none"
+          className="fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 z-50 h-10 sm:h-14 md:h-16 max-w-[60vw] sm:max-w-none w-auto object-contain pointer-events-none"
         />
       )}
 

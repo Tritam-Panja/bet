@@ -30,12 +30,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         {showCenterLogo && (
           <a
             href="#"
-            className="absolute left-1/2 -translate-x-1/2 top-3 sm:top-4 pointer-events-auto mix-blend-screen"
+            className="absolute left-1/2 -translate-x-1/2 top-3 sm:top-4 pointer-events-auto"
           >
             <img
               src="/center-logo.png"
               alt="Bramha Evolving Techinfra"
-              className="h-10 sm:h-14 md:h-16 max-w-[60vw] sm:max-w-none w-auto object-contain brightness-110 contrast-125 mix-blend-screen"
+              className="h-10 sm:h-14 md:h-16 max-w-[60vw] sm:max-w-none w-auto object-contain"
             />
           </a>
         )}
