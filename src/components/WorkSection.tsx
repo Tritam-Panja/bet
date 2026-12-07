@@ -155,27 +155,6 @@ export const WorkSection: React.FC = () => {
                   alt={project.title}
                   className="w-full h-full object-cover"
                 />
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background:
-                      'linear-gradient(180deg, transparent 35%, rgba(6, 0, 16, 0.88) 100%)',
-                  }}
-                />
-                <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3">
-                  <span
-                    className="h-6 w-[3px] flex-none rounded-full bg-[#52bfe0]"
-                    style={{ boxShadow: '0 0 12px rgba(82, 191, 224,0.65)' }}
-                  />
-                  <div className="min-w-0">
-                    <div className="font-mono-code text-[10px] uppercase tracking-widest text-[#52bfe0]">
-                      {project.client} — {project.year}
-                    </div>
-                    <div className="font-archivo text-lg font-bold text-[#edebd6] truncate">
-                      {project.title}
-                    </div>
-                  </div>
-                </div>
               </a>
             ))}
           </div>
@@ -236,7 +215,7 @@ export const WorkSection: React.FC = () => {
           overlayColor="#060010"
           textColor="#edebd6"
           grayscale
-          showLabels
+          showLabels={false}
           duration={0.6}
           ease="power3.out"
           parallax={0.5}

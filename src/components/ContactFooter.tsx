@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import DecryptedText from './DecryptedText';
 import { DirectorsSection } from './DirectorsSection';
-import { ThreeCirclesLogo } from './ThreeCirclesLogo';
 
 export const ContactFooter: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -169,9 +168,14 @@ export const ContactFooter: React.FC = () => {
 
       {/* Massive Brand Symbol Watermark Display */}
       <div className="pt-24 sm:pt-36 pb-12 select-none overflow-hidden flex items-center justify-center">
-        <ThreeCirclesLogo
-          glowIntensity="footer"
-          className="w-full h-auto opacity-45 pointer-events-none select-none"
+        <img
+          src="/footer-logo.png"
+          alt="BET"
+          style={{
+            filter:
+              'drop-shadow(0 0 10px rgba(255, 255, 255, 0.85)) drop-shadow(0 0 26px rgba(255, 255, 255, 0.45))',
+          }}
+          className="w-full h-auto object-contain opacity-45 pointer-events-none select-none"
         />
       </div>
 

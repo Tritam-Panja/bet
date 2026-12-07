@@ -29,7 +29,8 @@ export const ThreeCirclesLogo: React.FC<ThreeCirclesLogoProps> = ({
         cy="48"
         r="39"
         stroke="#FFFFFF"
-        strokeWidth="2.4"
+        strokeWidth="1.4"
+        vectorEffect="non-scaling-stroke"
       />
 
       {/* Left connector */}
@@ -39,8 +40,9 @@ export const ThreeCirclesLogo: React.FC<ThreeCirclesLogoProps> = ({
         x2="103"
         y2="48"
         stroke="#FFFFFF"
-        strokeWidth="2.6"
+        strokeWidth="1.5"
         strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
       />
 
       {/* Center outer circle */}
@@ -49,7 +51,8 @@ export const ThreeCirclesLogo: React.FC<ThreeCirclesLogoProps> = ({
         cy="48"
         r="39"
         stroke="#FFFFFF"
-        strokeWidth="2.4"
+        strokeWidth="1.4"
+        vectorEffect="non-scaling-stroke"
       />
 
       {/* Center inner subtle ring */}
@@ -57,8 +60,9 @@ export const ThreeCirclesLogo: React.FC<ThreeCirclesLogoProps> = ({
         cx="146"
         cy="48"
         r="33"
-        stroke="rgba(255, 255, 255, 0.42)"
-        strokeWidth="1.5"
+        stroke="rgba(255, 255, 255, 0.45)"
+        strokeWidth="1"
+        vectorEffect="non-scaling-stroke"
       />
 
       {/* Right connector */}
@@ -68,8 +72,9 @@ export const ThreeCirclesLogo: React.FC<ThreeCirclesLogoProps> = ({
         x2="201"
         y2="48"
         stroke="#FFFFFF"
-        strokeWidth="2.6"
+        strokeWidth="1.5"
         strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
       />
 
       {/* Right circle */}
@@ -78,7 +83,8 @@ export const ThreeCirclesLogo: React.FC<ThreeCirclesLogoProps> = ({
         cy="48"
         r="39"
         stroke="#FFFFFF"
-        strokeWidth="2.4"
+        strokeWidth="1.4"
+        vectorEffect="non-scaling-stroke"
       />
     </svg>
   );
