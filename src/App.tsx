@@ -15,17 +15,32 @@ import { Preloader } from './components/Preloader';
 function App() {
   const [introStage, setIntroStage] = useState<'preloader' | 'video' | 'moving' | 'entered'>('preloader');
   const [isMuted, setIsMuted] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined'
+      ? /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 768
+      : false
+  );
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const hasEntered = introStage === 'entered';
   const showScene = introStage === 'moving' || introStage === 'entered';
+
+  useEffect(() => {
+    const check = () =>
+      setIsMobile(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 768);
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
 
   const handleEnter = () => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     setIntroStage('video');
     if (videoRef.current) {
       videoRef.current.currentTime = 0;
-      videoRef.current.play().catch(() => {});
+      const playPromise = videoRef.current.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => setIntroStage('moving'));
+      }
     }
     if (audioRef.current) {
       audioRef.current.volume = 0.45;
@@ -113,12 +128,14 @@ function App() {
           >
             <video
               ref={videoRef}
-              src="/intro-animation.mp4"
+              src={isMobile ? '/intro-animation-mobile.mp4' : '/intro-animation.mp4'}
               preload="auto"
               muted
               playsInline
+              disablePictureInPicture
+              controls={false}
               onEnded={handleVideoComplete}
-              className="w-full h-full object-contain"
+              className={`w-full h-full ${isMobile ? 'object-cover' : 'object-contain'}`}
             />
             {introStage === 'video' && (
               <button
