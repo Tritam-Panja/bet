@@ -8,7 +8,6 @@ import { HeroSection } from './components/HeroSection';
 import { StudioSection } from './components/StudioSection';
 import { WorkSection } from './components/WorkSection';
 import { ServicesSection } from './components/ServicesSection';
-import { ClientTicker } from './components/ClientTicker';
 import { ContactFooter } from './components/ContactFooter';
 import { Preloader } from './components/Preloader';
 
@@ -43,7 +42,7 @@ function App() {
       }
     }
     if (audioRef.current) {
-      audioRef.current.volume = 0.45;
+      audioRef.current.volume = 0.18;
       audioRef.current.muted = false;
       audioRef.current.play().catch(() => {});
     }
@@ -160,7 +159,7 @@ function App() {
           transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
           onAnimationComplete={() => setIntroStage('entered')}
           style={{ willChange: 'transform' }}
-          className="fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 z-50 h-10 sm:h-14 md:h-16 max-w-[60vw] sm:max-w-none w-auto object-contain pointer-events-none"
+          className="fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 z-50 h-14 sm:h-20 md:h-24 max-w-[66vw] sm:max-w-none w-auto object-contain pointer-events-none"
         />
       )}
 
@@ -216,7 +215,6 @@ function App() {
             <StudioSection />
             <ServicesSection />
             <WorkSection />
-            <ClientTicker />
             <ContactFooter />
           </motion.div>
         </main>

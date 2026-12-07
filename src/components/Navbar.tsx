@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Volume2, VolumeX } from 'lucide-react';
+import { Volume2, VolumeX, Menu as MenuIcon, X } from 'lucide-react';
 
 interface NavbarProps {
   showCenterLogo?: boolean;
@@ -25,7 +25,21 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-3 sm:px-5 py-3 sm:py-4 pointer-events-none">
-      <div className="w-full max-w-[1600px] flex items-center justify-end pointer-events-auto">
+      <div className="w-full max-w-[1600px] flex items-center justify-between pointer-events-auto">
+        {/* Left side: Background Audio Toggle */}
+        <div>
+          {onToggleMute && (
+            <button
+              type="button"
+              onClick={onToggleMute}
+              aria-label={isMuted ? 'Unmute background audio' : 'Mute background audio'}
+              className="flex items-center justify-center w-9 h-9 rounded-lg bg-[#111114]/90 border border-white/[0.08] hover:border-[#52bfe0]/50 text-[#edebd6]/80 hover:text-[#52bfe0] transition-colors duration-200 cursor-pointer"
+            >
+              {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+            </button>
+          )}
+        </div>
+
         {/* Center Logo (glides here after intro video) */}
         {showCenterLogo && (
           <a
@@ -35,7 +49,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <img
               src="/center-logo.png"
               alt="Bramha Evolving Techinfra"
-              className="h-10 sm:h-14 md:h-16 max-w-[60vw] sm:max-w-none w-auto object-contain"
+              className="h-14 sm:h-20 md:h-24 max-w-[66vw] sm:max-w-none w-auto object-contain"
             />
           </a>
         )}
@@ -75,25 +89,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               )}
             </AnimatePresence>
 
-            {/* Background Audio Toggle */}
-            {onToggleMute && (
-              <button
-                type="button"
-                onClick={onToggleMute}
-                aria-label={isMuted ? 'Unmute background audio' : 'Mute background audio'}
-                className="flex items-center justify-center w-9 h-9 mr-2 rounded-lg bg-[#111114]/90 border border-white/[0.08] hover:border-[#52bfe0]/50 text-[#edebd6]/80 hover:text-[#52bfe0] transition-colors duration-200 cursor-pointer"
-              >
-                {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-              </button>
-            )}
-
-            {/* Clean Menu Toggle Button */}
+            {/* Clean Hamburger Menu Toggle Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle navigation menu"
-              className="group relative flex items-center justify-center px-3.5 py-2 rounded-lg bg-[#111114]/90 border border-white/[0.08] hover:border-[#52bfe0]/50 text-xs font-mono-code text-[#edebd6] hover:text-[#52bfe0] transition-colors duration-200 cursor-pointer"
+              className="flex items-center justify-center w-9 h-9 rounded-lg bg-[#111114]/90 border border-white/[0.08] hover:border-[#52bfe0]/50 text-[#edebd6]/85 hover:text-[#52bfe0] transition-colors duration-200 cursor-pointer"
             >
-              <span>{isOpen ? '✕' : 'Menu'}</span>
+              {isOpen ? <X className="w-4 h-4" /> : <MenuIcon className="w-4 h-4" />}
             </button>
           </div>
 
