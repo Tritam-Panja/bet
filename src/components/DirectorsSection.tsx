@@ -31,7 +31,7 @@ const DIRECTORS: Director[] = [
     firstName: 'Ujas',
     lastName: 'Shah',
     designation: 'Founder & Director',
-    bio: `I'm Ujas Shah, an entrepreneur and technology enthusiast passionate about innovation and emerging technologies. As the Founder & Director of Bramha Evolving Techinfra Pvt. Ltd., I lead the vision of transforming ideas into impactful solutions through AI, software development, automation, and product engineering. My mission is to build technology that solves real-world challenges, drives innovation, and creates lasting value.`,
+    bio: `I'm Ujas Shah, an entrepreneur and technology enthusiast passionate about innovation and emerging technologies. As the Founder & Director of Bramha Evolving Techinfra, I lead the vision of transforming ideas into impactful solutions through AI, software development, automation, and product engineering. My mission is to build technology that solves real-world challenges, drives innovation, and creates lasting value.`,
     image: '/directors/ujas-shah.jpeg',
     imagePosition: 'center 15%',
   },
