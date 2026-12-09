@@ -1,7 +1,10 @@
-import React, { useRef } from 'react';
+import React, { Suspense, lazy, useRef } from 'react';
 import { motion } from 'framer-motion';
 import DecryptedText from './DecryptedText';
-import { RoboticArmScene } from './RoboticArmScene';
+
+const RoboticArmScene = lazy(() =>
+  import('./RoboticArmScene').then((m) => ({ default: m.RoboticArmScene }))
+);
 
 export const StudioSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -123,7 +126,13 @@ export const StudioSection: React.FC = () => {
           transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-6 w-full"
         >
-          <RoboticArmScene />
+          <Suspense
+            fallback={
+              <div className="w-full aspect-[16/10] rounded-2xl border border-white/[0.08] bg-[#07040f]" />
+            }
+          >
+            <RoboticArmScene />
+          </Suspense>
         </motion.div>
       </div>
     </section>
